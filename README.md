@@ -71,7 +71,7 @@
 - 京东CK·呆呆·Webhook（QX）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/quantumultx/jd_daidai_webhook_qx.conf`
 
-BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`。
+BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`/`jd_webhook_url2`。
 
 ---
 
@@ -129,7 +129,7 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 - 京东CK·青龙·Webhook（QX）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_webhook_qx.conf`
 
-BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`。
+BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`/`jd_webhook_url2`。
 
 ---
 
@@ -153,7 +153,7 @@ BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再�
 | tg_chat | Telegram chat_id，先给机器人发一条消息再获取 |
 | pushplus_token | PushPlus token |
 | pushplus_channel | PushPlus 渠道，自己选：qq（QQ 机器人）/ wechat（微信公众号）/ clawbot（微信 ClawBot）/ cp（企业微信）/ mail（邮箱）/ sms（短信）/ webhook，默认 qq |
-| webhook_url | Webhook 地址，成功/重复/失败时 POST JSON {title, content, text}；地址里带 & 要写成 %26 |
+| webhook_url / webhook_url2 | Webhook 地址，可填两个渠道，成功/重复/失败时两个都 POST JSON {title, content, text}；地址里带 & 要写成 %26，第二个不用留空 |
 
 PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发一条消息激活；每推送 10 条或每 24 小时需再主动对话一次，通知频繁时不如 QQ 渠道省事。
 
@@ -202,9 +202,9 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 hostname = api.m.jd.com, qiwei-front.jdl.com
 ```
 
-通知版把脚本换成通知版脚本，`#` 后面再加 `&tg_token=xxx&tg_chat=xxx`（或 `&pushplus_token=xxx&pushplus_channel=qq`、`&webhook_url=xxx`）。青龙版脚本换成 qinglong 下的，参数名换 `ql_url`/`client_id`/`client_secret`。
+通知版把脚本换成通知版脚本，`#` 后面再加 `&tg_token=xxx&tg_chat=xxx`（或 `&pushplus_token=xxx&pushplus_channel=qq`、`&webhook_url=xxx&webhook_url2=xxx`）。青龙版脚本换成 qinglong 下的，参数名换 `ql_url`/`client_id`/`client_secret`。
 
-方法二（订阅 + BoxJS）：配置 → 重写 → 规则资源，粘贴上面的订阅地址保存（类型选「规则资源」，不要选「重写规则」）。面板配置写在 BoxJS（圈 X 版没有模块设置界面，BoxJS 是给圈 X 脚本存配置的工具）：先在规则资源里再添加 BoxJS 订阅 `https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf`，断开重连圈 X 后用 Safari 打开 http://boxjs.com 添加键，类型选字符串。呆呆填 `jd_panel_url`、`jd_app_key`、`jd_app_secret`；青龙填 `jd_ql_url`、`jd_client_id`、`jd_client_secret`。通知版再加对应键：TG 是 `jd_tg_token`/`jd_tg_chat`，PushPlus 是 `jd_pushplus_token`/`jd_pushplus_channel`（渠道默认 qq），Webhook 是 `jd_webhook_url`。
+方法二（订阅 + BoxJS）：配置 → 重写 → 规则资源，粘贴上面的订阅地址保存（类型选「规则资源」，不要选「重写规则」）。面板配置写在 BoxJS（圈 X 版没有模块设置界面，BoxJS 是给圈 X 脚本存配置的工具）：先在规则资源里再添加 BoxJS 订阅 `https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf`，断开重连圈 X 后用 Safari 打开 http://boxjs.com 添加键，类型选字符串。呆呆填 `jd_panel_url`、`jd_app_key`、`jd_app_secret`；青龙填 `jd_ql_url`、`jd_client_id`、`jd_client_secret`。通知版再加对应键：TG 是 `jd_tg_token`/`jd_tg_chat`，PushPlus 是 `jd_pushplus_token`/`jd_pushplus_channel`（渠道默认 qq），Webhook 是 `jd_webhook_url`/`jd_webhook_url2`。
 
 两种方法都要：配置里开启「重写」和「MitM」，MitM 里生成 CA 证书并安装，再去 iOS「设置 → 通用 → 关于本机 → 证书信任设置」把 Quantumult X 证书的信任打开。开启圈 X 连接，打开京东 App 进「种豆得豆」页面逛一下（全参数要在种豆得豆里才能抓全），收到「✅ 京东 CK 已更新」通知后去面板确认 `JD_COOKIE` 更新时间。脚本更新不用管，规则里指向的是仓库最新版。
 

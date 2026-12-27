@@ -9,6 +9,7 @@ let PANEL_URL = "https://你的面板域名或IP:5700";
 let APP_KEY = "在这里填 app_key";
 let APP_SECRET = "在这里填 app_secret";
 let WEBHOOK_URL = "";
+let WEBHOOK_URL2 = "";
 
 // 也可以在 FlClash 模块参数里配置（推荐，换脚本不用重填）：
 // panel_url=https://你的面板&app_key=xxx&app_secret=xxx
@@ -24,6 +25,7 @@ if (typeof $argument !== "undefined" && $argument) {
   if (pick("client_id")) APP_KEY = pick("client_id");
   if (pick("client_secret")) APP_SECRET = pick("client_secret");
   if (pick("webhook_url")) WEBHOOK_URL = pick("webhook_url");
+  if (pick("webhook_url2")) WEBHOOK_URL2 = pick("webhook_url2");
 }
 
 // v3：换上带面板侧去重的版本后，旧的去重记录不能挡住第一次清理，
@@ -38,6 +40,7 @@ if (typeof $prefs !== "undefined") {
   if (pv("jd_app_secret")) APP_SECRET = pv("jd_app_secret");
   if (pv("jd_client_secret")) APP_SECRET = pv("jd_client_secret");
   if (pv("jd_webhook_url")) WEBHOOK_URL = pv("jd_webhook_url");
+  if (pv("jd_webhook_url2")) WEBHOOK_URL2 = pv("jd_webhook_url2");
   if (typeof PUSHPLUS_TOKEN !== "undefined" && pv("jd_pushplus_token")) PUSHPLUS_TOKEN = pv("jd_pushplus_token");
   if (typeof PUSHPLUS_CHANNEL !== "undefined" && pv("jd_pushplus_channel")) PUSHPLUS_CHANNEL = pv("jd_pushplus_channel");
 }
@@ -54,6 +57,7 @@ if (typeof $environment !== "undefined" && $environment && $environment.variable
   if (typeof PUSHPLUS_TOKEN !== "undefined" && gv("pushplus_token","jd_pushplus_token")) PUSHPLUS_TOKEN = gv("pushplus_token","jd_pushplus_token");
   if (typeof PUSHPLUS_CHANNEL !== "undefined" && gv("pushplus_channel","jd_pushplus_channel")) PUSHPLUS_CHANNEL = gv("pushplus_channel","jd_pushplus_channel");
   if (typeof WEBHOOK_URL !== "undefined" && gv("webhook_url","jd_webhook_url")) WEBHOOK_URL = gv("webhook_url","jd_webhook_url");
+  if (typeof WEBHOOK_URL2 !== "undefined" && gv("webhook_url2","jd_webhook_url2")) WEBHOOK_URL2 = gv("webhook_url2","jd_webhook_url2");
 }
 
 // 小火箭更新模块会覆盖 argument 里的面板信息：把填好的配置备份到持久存储，
@@ -69,6 +73,7 @@ try {
         pushplus_token: typeof PUSHPLUS_TOKEN !== "undefined" ? PUSHPLUS_TOKEN : "",
         pushplus_channel: typeof PUSHPLUS_CHANNEL !== "undefined" ? PUSHPLUS_CHANNEL : "",
         webhook_url: typeof WEBHOOK_URL !== "undefined" ? WEBHOOK_URL : "",
+        webhook_url2: typeof WEBHOOK_URL2 !== "undefined" ? WEBHOOK_URL2 : "",
       }), "jd_config_backup");
     } else {
       const saved = JSON.parse($persistentStore.read("jd_config_backup") || "{}");
@@ -80,6 +85,7 @@ try {
       if (typeof PUSHPLUS_TOKEN !== "undefined" && saved.pushplus_token) PUSHPLUS_TOKEN = saved.pushplus_token;
       if (typeof PUSHPLUS_CHANNEL !== "undefined" && saved.pushplus_channel) PUSHPLUS_CHANNEL = saved.pushplus_channel;
       if (typeof WEBHOOK_URL !== "undefined" && saved.webhook_url) WEBHOOK_URL = saved.webhook_url;
+      if (typeof WEBHOOK_URL2 !== "undefined" && saved.webhook_url2) WEBHOOK_URL2 = saved.webhook_url2;
     }
   }
 } catch (e) {}
@@ -119,9 +125,10 @@ function nowText() {
   return p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
 }
 function notify(title, body, push) {
-  if (push !== false && WEBHOOK_URL) {
+  if (push !== false && (WEBHOOK_URL || WEBHOOK_URL2)) {
+    [WEBHOOK_URL, WEBHOOK_URL2].filter(Boolean).forEach((hookUrl) => {
     PUSH_PENDING.push(httpPost(
-      WEBHOOK_URL,
+      hookUrl,
       { "Content-Type": "application/json" },
       JSON.stringify({ title: title, content: body, text: title + "\n" + body })
     ).then((resp) => {
@@ -132,6 +139,7 @@ function notify(title, body, push) {
     }).catch((e) => {
       localNotify("Webhook 推送失败", String(e && e.message ? e.message : e));
     }));
+    });
   }
   localNotify(title, body);
 }
