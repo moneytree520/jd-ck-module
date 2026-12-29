@@ -1,0 +1,10 @@
+#!name=京东CK·呆呆·iOS·精简版
+#!desc=Capture JD full parameters from api.m.jd.com, upload to Daidai panel. For Shadowrocket/Surge/Loon, local notification only.
+#!arguments=panel_url:,app_key:,app_secret:,capture_mode:lite
+#!arguments-desc=Fill Daidai panel_url/app_key/app_secret. Stored only on this device. capture_mode: lite = 只上传 pt_key/pt_pin（日常）; full = 上传全参数（首次/换设备/重灌 JDOOOK 设备缓存时手动切换）.
+
+[Script]
+jd_lite_upload = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=15, script-path=https://gh-proxy.com/https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios_lite.js?v=1, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}&capture_mode={{{capture_mode}}}
+
+[MITM]
+hostname = %APPEND% api.m.jd.com, qiwei-front.jdl.com

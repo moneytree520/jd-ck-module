@@ -1,8 +1,8 @@
-// 京东 CK 抓取并上传呆呆面板（适配 JDOOOK 脚本库）· 精简/全参数双模式版
-// 基于原版 jd_ck_to_daidai_tg.js，新增 capture_mode 参数：
+// 京东 CK 抓取并上传面板（适配 JDOOOK 脚本库）· 精简/全参数双模式版
+// 基于同目录原版脚本生成，新增 capture_mode 参数：
 //   lite（默认）：只上传 pt_key;pt_pin，设备信息由 JDOOOK 的 cache/accounts/<pin>.json 提供
 //   full       ：上传全参数串，用于首次使用 / 换设备 / 重灌设备缓存
-// 原版文件保持不变，两个脚本在仓库里共存；FlClash 里只启用本模块即可。
+// 原版文件保持不变，两套脚本共存；代理工具里只启用本套模块即可。
 // 适用于 FlClash / Surge / Shadowrocket / Loon / Quantumult X 的 http-request 脚本
 // JDOOOK 需要的不只是 pt_key/pt_pin，还要 UA、uuid、eid_token 等设备指纹，
 // 本脚本从 api.m.jd.com 原生请求里把这些字段一起提取，拼成 JDOOOK 认的格式
@@ -372,15 +372,15 @@ async function main() {
 
   const missing = [];
   if (FULL_MODE) {
-    if (!f["User-Agent"] || !f["User-Agent"].startsWith("jdapp;")) missing.push("UA");
-    if (!f.uuid) missing.push("uuid");
-    if (!f["x-api-eid-token"]) missing.push("eid_token");
-    if (!f["wg-sdk-token"]) missing.push("wg-sdk-token");
-    if (!f.d_brand) missing.push("d_brand明文");
-    if (!f.d_model) missing.push("d_model明文");
-    if (!f.osVersion) missing.push("osVersion");
-    if (!f.area) missing.push("area");
-    if (!f.lng || !f.lat) missing.push("lng/lat");
+  if (!f["User-Agent"] || !f["User-Agent"].startsWith("jdapp;")) missing.push("UA");
+  if (!f.uuid) missing.push("uuid");
+  if (!f["x-api-eid-token"]) missing.push("eid_token");
+  if (!f["wg-sdk-token"]) missing.push("wg-sdk-token");
+  if (!f.d_brand) missing.push("d_brand明文");
+  if (!f.d_model) missing.push("d_model明文");
+  if (!f.osVersion) missing.push("osVersion");
+  if (!f.area) missing.push("area");
+  if (!f.lng || !f.lat) missing.push("lng/lat");
   }
 
   const now = Date.now();

@@ -24,52 +24,52 @@
 ## 呆呆面板 · [FlClash](https://github.com/concord-net/FlClash/releases/latest)（带推送通知）
 
 - 京东CK·呆呆·TG
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/flclash/jd_daidai_tg.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_daidai_tg.sgmodule`
 - 京东CK·呆呆·PushPlus
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/flclash/jd_daidai_pushplus.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_daidai_pushplus.sgmodule`
 - 京东CK·呆呆·Webhook
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/flclash/jd_daidai_webhook.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_daidai_webhook.sgmodule`
 
 模块设置填：`panel_url`、`app_key`、`app_secret`，再填对应通知项（tg_token/tg_chat、pushplus_token/pushplus_channel、webhook_url）。
 
 ## 呆呆面板 · [小火箭 Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118)
 
 - 京东CK·呆呆·小火箭
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket.sgmodule`
 - 京东CK·呆呆·小火箭TG
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_tg.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_tg.sgmodule`
 - 京东CK·呆呆·小火箭PushPlus
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_pushplus.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_pushplus.sgmodule`
 - 京东CK·呆呆·小火箭Webhook
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_webhook.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_webhook.sgmodule`
 - 单脚本模式配置片段
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_config.txt`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_config.txt`
 
 导入后编辑模块 argument：`panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx`，通知版再加对应项：TG 加 `&tg_token=xxx&tg_chat=xxx`，PushPlus 加 `&pushplus_token=xxx&pushplus_channel=qq`，Webhook 加 `&webhook_url=https://你的webhook地址`（地址带 & 写成 %26）。
 
 ## 呆呆面板 · [Surge](https://nssurge.com/) / [Loon](https://nsloon.app/)
 
 - 京东CK·呆呆·iOS
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_daidai_ios.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_daidai_ios.sgmodule`
 - 京东CK·呆呆·iOSTG
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_daidai_ios_tg.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_daidai_ios_tg.sgmodule`
 - 京东CK·呆呆·iOSPushPlus
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_daidai_ios_pushplus.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_daidai_ios_pushplus.sgmodule`
 - 京东CK·呆呆·iOSWebhook
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_daidai_ios_webhook.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_daidai_ios_webhook.sgmodule`
 
 模块设置填：`panel_url`、`app_key`、`app_secret`，通知版再填对应通知项。
 
 ## 呆呆面板 · [Quantumult X](https://apps.apple.com/us/app/id1443988620)
 
 - 京东CK·呆呆·QX
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/quantumultx/jd_daidai_qx.conf`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/quantumultx/jd_daidai_qx.conf`
 - 京东CK·呆呆·TG（QX）
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/quantumultx/jd_daidai_tg_qx.conf`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/quantumultx/jd_daidai_tg_qx.conf`
 - 京东CK·呆呆·PushPlus（QX）
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/quantumultx/jd_daidai_pushplus_qx.conf`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/quantumultx/jd_daidai_pushplus_qx.conf`
 - 京东CK·呆呆·Webhook（QX）
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/quantumultx/jd_daidai_webhook_qx.conf`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/quantumultx/jd_daidai_webhook_qx.conf`
 
 BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`。
 
@@ -82,52 +82,52 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 ## 青龙面板 · [FlClash](https://github.com/concord-net/FlClash/releases/latest)（带推送通知）
 
 - 京东CK·青龙·TG
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/flclash/jd_qinglong_tg.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/flclash/jd_qinglong_tg.sgmodule`
 - 京东CK·青龙·PushPlus
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/flclash/jd_qinglong_pushplus.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/flclash/jd_qinglong_pushplus.sgmodule`
 - 京东CK·青龙·Webhook
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/flclash/jd_qinglong_webhook.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/flclash/jd_qinglong_webhook.sgmodule`
 
 模块设置填：`ql_url`、`client_id`、`client_secret`，再填对应通知项（tg_token/tg_chat、pushplus_token/pushplus_channel、webhook_url）。
 
 ## 青龙面板 · [小火箭 Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118)
 
 - 京东CK·青龙·小火箭
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket.sgmodule`
 - 京东CK·青龙·小火箭TG
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_tg.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_tg.sgmodule`
 - 京东CK·青龙·小火箭PushPlus
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_pushplus.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_pushplus.sgmodule`
 - 京东CK·青龙·小火箭Webhook
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_webhook.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_webhook.sgmodule`
 - 单脚本模式配置片段
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_config.txt`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_config.txt`
 
 导入后编辑模块 argument：`ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx`，通知版再加对应项：TG 加 `&tg_token=xxx&tg_chat=xxx`，PushPlus 加 `&pushplus_token=xxx&pushplus_channel=qq`，Webhook 加 `&webhook_url=https://你的webhook地址`（地址带 & 写成 %26）。
 
 ## 青龙面板 · [Surge](https://nssurge.com/) / [Loon](https://nsloon.app/)
 
 - 京东CK·青龙·iOS
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/ios/jd_qinglong_ios.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_qinglong_ios.sgmodule`
 - 京东CK·青龙·iOSTG
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_tg.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_tg.sgmodule`
 - 京东CK·青龙·iOSPushPlus
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_pushplus.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_pushplus.sgmodule`
 - 京东CK·青龙·iOSWebhook
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_webhook.sgmodule`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_webhook.sgmodule`
 
 模块设置填：`ql_url`、`client_id`、`client_secret`，通知版再填对应通知项。
 
 ## 青龙面板 · [Quantumult X](https://apps.apple.com/us/app/id1443988620)
 
 - 京东CK·青龙·QX
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_qx.conf`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_qx.conf`
 - 京东CK·青龙·TG（QX）
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_tg_qx.conf`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_tg_qx.conf`
 - 京东CK·青龙·PushPlus（QX）
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_pushplus_qx.conf`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_pushplus_qx.conf`
 - 京东CK·青龙·Webhook（QX）
-  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_webhook_qx.conf`
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_webhook_qx.conf`
 
 BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`。
 
@@ -198,7 +198,7 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 方法一（免 BoxJS，推荐）：配置 → 重写 → 重写规则，手动添加一条本地规则，把 xxx 换成自己的面板信息（只存在手机本地，不要发给任何人）：
 
 ```
-^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/ url script-request-body https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios.js#panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx
+^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/ url script-request-body https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios.js#panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx
 hostname = api.m.jd.com, qiwei-front.jdl.com
 ```
 
@@ -239,7 +239,7 @@ unionId 在微信京东快递小哥小程序里，京东 App 里没有，所以�
 
 `WEBJD_COOKIE` 只给网页签到中心用：www.jd.com 登录后的 Cookie，里面要有 thor；账号名用 pin，没有就用 _pst；多账号用 & 或换行；不认手机端 pt_key。thor 是 HttpOnly，MITM 模块抓不到，用油猴脚本读。
 
-安装地址：`https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/webck/jd_webck.user.js`
+安装地址：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/webck/jd_webck.user.js`
 
 1. 安卓用 [Kiwi Browser](https://github.com/kiwibrowser/src.next/releases) 或[狐猴浏览器](https://lemurbrowser.com/app/zh/)装 [Tampermonkey](https://www.tampermonkey.net/) 扩展，iPhone 用 Safari 的 Userscripts 扩展。
 2. 打开安装地址，点安装。Tampermonkey 设置里配置模式改「高级」，「允许脚本访问 Cookie」改成「全部」，不然读不到 HttpOnly 的 thor。
@@ -250,3 +250,47 @@ unionId 在微信京东快递小哥小程序里，京东 App 里没有，所以�
 网页 CK 更新通知标题为「🌐 京东网页 CK 已同步」，与 App 全参数的「✅ 京东 CK 已更新」区分；同一账号 10 分钟内最多一次，同步本身不受影响。
 
 网页 CK 一天就失效的话，先排查：切换账号时点退出会作废上一个账号的 thor，两个账号要用两个浏览器各登一个、不要点退出。再部署保活脚本：把 `webck/jd_webck_keepalive.py` 放进呆呆面板建定时任务（脚本头已带 cron，每 6 小时一次），它带 `WEBJD_COOKIE` 访问京东网页触发滑动续期，服务端下发新 thor 时合并写回面板。写回需要在面板环境变量里另外填 `DAIDAI_URL`、`DAIDAI_APP_KEY`、`DAIDAI_APP_SECRET`（Open API 应用勾 envs）；不填则只保活不写回。保活能不能续上看日志：出现「刷新字段」含 thor 就是续上了；一直无刷新且仍一天失效，就是登录方式的问题，换扫码/密码登录试试。
+
+## 自己修改套（capture_mode 双模式版）
+
+这一套由 `generate_lite_set.py` 从原版套生成，脚本与模块全部指向 `moneytree520/jd-ck-module`，与原版套（指向 `zhurui360-dot/jd-ck-module`）共存、互不影响。
+
+日常 `capture_mode=lite` 只上传 `pt_key;pt_pin`，设备信息由 JDOOOK 的 `cache/accounts/<pin>.json` 提供；首次使用 / 换设备 / 重灌设备缓存时手动切 `full`，等 JDOOOK 重写缓存并瘦身后再切回 `lite`。BoxJS 可用键 `jd_capture_mode`。
+
+**注意：同一 MITM 规则上只启用一套里的一个模块**，原版模块与精简版模块同时启用会抢着写面板变量。
+
+订阅地址（raw）：
+
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/flclash/jd_daidai_pushplus_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/flclash/jd_daidai_tg_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/flclash/jd_daidai_webhook_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_daidai_ios_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_daidai_ios_pushplus_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_daidai_ios_tg_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_daidai_ios_webhook_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/quantumultx/jd_daidai_pushplus_qx_lite.conf`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/quantumultx/jd_daidai_qx_lite.conf`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/quantumultx/jd_daidai_tg_qx_lite.conf`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/quantumultx/jd_daidai_webhook_qx_lite.conf`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_config_lite.txt`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_pushplus_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_tg_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_webhook_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/flclash/jd_qinglong_pushplus_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/flclash/jd_qinglong_pushplus_local_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/flclash/jd_qinglong_tg_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/flclash/jd_qinglong_webhook_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_pushplus_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_tg_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_webhook_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_pushplus_qx_lite.conf`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_qx_lite.conf`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_tg_qx_lite.conf`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_webhook_qx_lite.conf`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_config_lite.txt`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_pushplus_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_tg_lite.sgmodule`
+  `https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_webhook_lite.sgmodule`

@@ -1,0 +1,8 @@
+#!name=京东CK·青龙·小火箭Webhook·精简版
+#!desc=[capture_mode=lite 可在 argument 里改成 full 重灌设备缓存] 导入后编辑本模块，把 argument 里的面板和通知信息改成你自己的。
+
+[Script]
+jd_lite_upload = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=15, script-path=https://gh-proxy.com/https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/qinglong/shadowrocket/jd_ck_to_qinglong_shadowrocket_webhook_lite.js?v=1, argument=ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx&webhook_url=https://你的webhook地址&capture_mode=lite
+
+[MITM]
+hostname = %APPEND% api.m.jd.com, qiwei-front.jdl.com

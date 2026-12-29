@@ -1,8 +1,8 @@
-// 京东 CK 抓取并上传呆呆面板（适配 JDOOOK 脚本库）· 精简/全参数双模式版（PushPlus）
-// 基于原版 jd_ck_to_daidai_pushplus.js，新增 capture_mode 参数：
+// 京东 CK 抓取并上传面板（适配 JDOOOK 脚本库）· 精简/全参数双模式版
+// 基于同目录原版脚本生成，新增 capture_mode 参数：
 //   lite（默认）：只上传 pt_key;pt_pin，设备信息由 JDOOOK 的 cache/accounts/<pin>.json 提供
 //   full       ：上传全参数串，用于首次使用 / 换设备 / 重灌设备缓存
-// 原版文件保持不变，两个脚本在仓库里共存；FlClash 里只启用本模块即可。
+// 原版文件保持不变，两套脚本共存；代理工具里只启用本套模块即可。
 // 适用于 FlClash / Surge / Shadowrocket / Loon / Quantumult X 的 http-request 脚本
 // JDOOOK 需要的不只是 pt_key/pt_pin，还要 UA、uuid、eid_token 等设备指纹，
 // 本脚本从 api.m.jd.com 原生请求里把这些字段一起提取，拼成 JDOOOK 认的格式
@@ -52,7 +52,7 @@ if (typeof $prefs !== "undefined") {
   if (pv("jd_capture_mode")) CAPTURE_MODE = pv("jd_capture_mode").toLowerCase();
 }
 
-const STORE_KEY = "jd_lite_pp_last_upload_v1";
+const STORE_KEY = "jd_lite_last_upload_v1";
 const COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
 function storeRead(key) {
@@ -418,7 +418,7 @@ async function main() {
 
   // 并发锁：京东一次发很多请求，多个脚本实例同时上传正是重复 CK 的来源。
   // 第一个实例先占锁（同步写、还没发任何请求），20 秒内的其他实例直接跳过。
-  const lockKey = "jd_lite_pp_upload_lock_" + pin;
+  const lockKey = "jd_lite_upload_lock_" + pin;
   const lockAt = Number(storeRead(lockKey) || 0);
   // 切换模式时忽略上一轮的锁，保证手动切 full / 切回 lite 立即生效
   if (!modeChanged && now - lockAt < 20 * 1000) return;
