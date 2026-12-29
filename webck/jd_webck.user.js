@@ -139,7 +139,7 @@
         }
         GM_setValue("last_hash_" + pin, cookie.length + ":" + cookie.slice(0, 64));
         btn.textContent = "✅ 已同步";
-        await pushNotify("🌐 京东网页 CK 已同步", "👤 " + pin + "\n🌐 来源：京东网页版 www.jd.com（非 App 全参数）\n📦 面板：" + panel + " · WEBJD_COOKIE\n🧩 参数：含 thor", pin);
+        await pushNotify("🌐 京东网页 CK 已同步", "👤 账号：" + pin + "\n🌐 来源：京东网页版 www.jd.com（非 App 全参数）\n📦 面板：" + panel + " · WEBJD_COOKIE\n🧩 参数：含 thor", pin);
         if (!auto) alert("✅ 网页 CK 已同步：" + pin);
       } catch (e) {
         alert("❌ 同步失败：" + e);
