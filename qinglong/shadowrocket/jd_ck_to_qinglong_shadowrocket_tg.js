@@ -46,48 +46,6 @@ if (typeof $prefs !== "undefined") {
   if (typeof PUSHPLUS_CHANNEL !== "undefined" && pv("jd_pushplus_channel")) PUSHPLUS_CHANNEL = pv("jd_pushplus_channel");
 }
 
-// Quantumult X：脚本 URL 后面 #key=value 传参，免 BoxJS
-if (typeof $environment !== "undefined" && $environment && $environment.variables) {
-  const ev = $environment.variables;
-  const gv = (...ks) => { for (const k of ks) { if (ev[k]) return String(ev[k]).trim(); } return ""; };
-  if (gv("panel_url","jd_panel_url","ql_url","jd_ql_url")) PANEL_URL = gv("panel_url","jd_panel_url","ql_url","jd_ql_url");
-  if (gv("app_key","jd_app_key","client_id","jd_client_id")) APP_KEY = gv("app_key","jd_app_key","client_id","jd_client_id");
-  if (gv("app_secret","jd_app_secret","client_secret","jd_client_secret")) APP_SECRET = gv("app_secret","jd_app_secret","client_secret","jd_client_secret");
-  if (typeof TG_TOKEN !== "undefined" && gv("tg_token","jd_tg_token")) TG_TOKEN = gv("tg_token","jd_tg_token");
-  if (typeof TG_CHAT !== "undefined" && gv("tg_chat","jd_tg_chat")) TG_CHAT = gv("tg_chat","jd_tg_chat");
-  if (typeof PUSHPLUS_TOKEN !== "undefined" && gv("pushplus_token","jd_pushplus_token")) PUSHPLUS_TOKEN = gv("pushplus_token","jd_pushplus_token");
-  if (typeof PUSHPLUS_CHANNEL !== "undefined" && gv("pushplus_channel","jd_pushplus_channel")) PUSHPLUS_CHANNEL = gv("pushplus_channel","jd_pushplus_channel");
-  if (typeof WEBHOOK_URL !== "undefined" && gv("webhook_url","jd_webhook_url")) WEBHOOK_URL = gv("webhook_url","jd_webhook_url");
-}
-
-// 小火箭更新模块会覆盖 argument 里的面板信息：把填好的配置备份到持久存储，
-// 更新后 argument 变回占位符时自动恢复，不用重填
-try {
-  if (typeof $persistentStore !== "undefined") {
-    const cfgValid = PANEL_URL && !PANEL_URL.includes("你的面板") && APP_KEY && APP_KEY !== "xxx" && !APP_KEY.includes("在这里填") && APP_SECRET && APP_SECRET !== "xxx" && !APP_SECRET.includes("在这里填");
-    if (cfgValid) {
-      $persistentStore.write(JSON.stringify({
-        panel_url: PANEL_URL, app_key: APP_KEY, app_secret: APP_SECRET,
-        tg_token: typeof TG_TOKEN !== "undefined" ? TG_TOKEN : "",
-        tg_chat: typeof TG_CHAT !== "undefined" ? TG_CHAT : "",
-        pushplus_token: typeof PUSHPLUS_TOKEN !== "undefined" ? PUSHPLUS_TOKEN : "",
-        pushplus_channel: typeof PUSHPLUS_CHANNEL !== "undefined" ? PUSHPLUS_CHANNEL : "",
-        webhook_url: typeof WEBHOOK_URL !== "undefined" ? WEBHOOK_URL : "",
-      }), "jd_config_backup");
-    } else {
-      const saved = JSON.parse($persistentStore.read("jd_config_backup") || "{}");
-      if (saved.panel_url) PANEL_URL = saved.panel_url;
-      if (saved.app_key) APP_KEY = saved.app_key;
-      if (saved.app_secret) APP_SECRET = saved.app_secret;
-      if (typeof TG_TOKEN !== "undefined" && saved.tg_token) TG_TOKEN = saved.tg_token;
-      if (typeof TG_CHAT !== "undefined" && saved.tg_chat) TG_CHAT = saved.tg_chat;
-      if (typeof PUSHPLUS_TOKEN !== "undefined" && saved.pushplus_token) PUSHPLUS_TOKEN = saved.pushplus_token;
-      if (typeof PUSHPLUS_CHANNEL !== "undefined" && saved.pushplus_channel) PUSHPLUS_CHANNEL = saved.pushplus_channel;
-      if (typeof WEBHOOK_URL !== "undefined" && saved.webhook_url) WEBHOOK_URL = saved.webhook_url;
-    }
-  }
-} catch (e) {}
-
 const STORE_KEY = "jd_full_last_upload_v3";
 const COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
@@ -312,10 +270,6 @@ function extractAll(headers, body, url) {
   if (!isPlainDevice(fields.d_brand)) fields.d_brand = "";
   if (!isPlainDevice(fields.d_model)) fields.d_model = "";
   if (!fields.d_model && ua) {
-    const im = ua.match(/\b(iPhone\d+,\d+|iPad\d+,\d+)\b/);
-    if (im) fields.d_model = im[1];
-  }
-  if (!fields.d_model && ua) {
     const seg = ua.split(";").map((s) => s.trim()).filter((s) =>
       isPlainDevice(s) && s.includes(" ") &&
       !/^(jdapp|android|iphone|ipad|M\/|appBuild)/i.test(s) && !/^[\d.]+$/.test(s));
@@ -423,11 +377,9 @@ async function main() {
     // 同账号去重：pt_key 没变就不重复上传（UA 里的 ep 时间戳、经纬度
     // 每次都变，不能因此反复更新面板、生成多条 CK）
     const sameAccount = canonicalPin(last.pt_pin || "") === pin && last.pt_key === f.pt_key;
-    const improved = ["d_model=", "d_brand=", "uuid=", "x-api-eid-token=", "wg-sdk-token="].some((k) => value.includes(k) && !(last.value || "").includes(k));
-    if ((last.value === value || sameAccount) && !improved && !(f.unionId && !(last.value || "").includes("unionId=")) && now - (last.time || 0) < COOLDOWN_MS) {
+    if ((last.value === value || sameAccount) && !(f.unionId && !(last.value || "").includes("unionId=")) && now - (last.time || 0) < COOLDOWN_MS) {
       if (now - (last.notifyTime || 0) > 10 * 60 * 1000) {
         storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now }));
-        notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + "\n🕐 时间：" + nowText());
       }
       return;
     }
