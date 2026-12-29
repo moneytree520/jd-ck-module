@@ -306,7 +306,7 @@ async function main() {
       try { prev = JSON.parse(storeRead("jd_pending_unionid") || "{}"); } catch (e) {}
       if (prev.value !== m[1]) {
         storeWrite("jd_pending_unionid", JSON.stringify({ value: m[1], time: Date.now() }));
-        notify("📦 unionId 已抓到", "💡 说明：已缓存，请在 30 分钟内打开京东 App，自动写入 KDXG_UNIONID\n🕐 时间：" + nowText());
+        notify("📦 unionId 已抓到", "💡 30 分钟内打开京东 App 自动写入\n🕐 " + nowText());
       }
     }
     return;
@@ -340,7 +340,7 @@ async function main() {
     const nowCfg = Date.now();
     if (nowCfg - Number(storeRead("jd_full_last_cfg_notify") || 0) > 10 * 60 * 1000) {
       storeWrite("jd_full_last_cfg_notify", String(nowCfg));
-      notify("⚙️ 京东 CK 未配置", "请先在模块设置里填 panel_url / app_key / app_secret");
+      notify("⚙️ 京东 CK 未配置", "请填 panel_url / app_key / app_secret");
     }
     return;
   }
@@ -374,7 +374,7 @@ async function main() {
     if ((last.value === value || sameAccount) && !(f.unionId && !(last.value || "").includes("unionId=")) && now - (last.time || 0) < COOLDOWN_MS) {
       if (now - (last.notifyTime || 0) > 10 * 60 * 1000) {
         storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now }));
-        notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + "\n🕐 时间：" + nowText());
+        notify("♻️ 京东 CK 未变化", "👤 " + pin + "\n💡 CK 与上次相同，未上传" + (missing.length ? "\n🧩 缺 " + missing.join("/") : "") + "\n🕐 " + nowText());
       }
       return;
     }
@@ -476,12 +476,12 @@ async function main() {
   }
 
   storeWrite(storeKey, JSON.stringify({ value: value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: now, notifyTime: now, pushTime: now }));
-  notify("✅ 京东 CK 已更新", "👤 账号：" + remarks + "\n📦 呆呆 · JD_COOKIE" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 参数：全参数齐全") + "\n🕐 时间：" + nowText());
+  notify("✅ 京东 CK 已更新", "👤 " + remarks + "\n📦 呆呆 · JD_COOKIE" + (missing.length ? "\n🧩 缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 全参数齐全") + "\n🕐 " + nowText());
 }
 
 main()
   .catch((e) => {
-    notify("❌ 京东 CK 上传失败", "👤 账号：" + (CURRENT_PIN || "未知账号") + "\n⚠️ 原因：" + String(e && e.message ? e.message : e) + "\n🕐 时间：" + nowText());
+    notify("❌ 京东 CK 上传失败", "👤 " + (CURRENT_PIN || "未知账号") + "\n⚠️ " + String(e && e.message ? e.message : e) + "\n🕐 " + nowText());
   })
   .finally(async () => {
     try { await Promise.all(PUSH_PENDING); } catch (e) {}
