@@ -15,6 +15,7 @@ let APP_SECRET = "在这里填 app_secret";
 let PUSHPLUS_TOKEN = "";
 let PUSHPLUS_CHANNEL = "qq";
 let CAPTURE_MODE = "lite";
+let ALLOW_ALT = false;
 
 // 也可以在 FlClash 模块参数里配置（推荐，换脚本不用重填）：
 // panel_url=https://你的面板&app_key=xxx&app_secret=xxx
@@ -31,6 +32,7 @@ if (typeof $argument !== "undefined" && $argument) {
   if (pick("pushplus_token")) PUSHPLUS_TOKEN = pick("pushplus_token");
   if (pick("pushplus_channel")) PUSHPLUS_CHANNEL = pick("pushplus_channel");
   if (pick("capture_mode")) CAPTURE_MODE = pick("capture_mode").toLowerCase();
+  if (pick("allow_alt")) ALLOW_ALT = /^(1|true|on)$/i.test(pick("allow_alt"));
 }
 
 // v3：换上带面板侧去重的版本后，旧的去重记录不能挡住第一次清理，
@@ -50,6 +52,7 @@ if (typeof $prefs !== "undefined") {
   if (typeof PUSHPLUS_TOKEN !== "undefined" && pv("jd_pushplus_token")) PUSHPLUS_TOKEN = pv("jd_pushplus_token");
   if (typeof PUSHPLUS_CHANNEL !== "undefined" && pv("jd_pushplus_channel")) PUSHPLUS_CHANNEL = pv("jd_pushplus_channel");
   if (pv("jd_capture_mode")) CAPTURE_MODE = pv("jd_capture_mode").toLowerCase();
+  if (pv("jd_allow_alt")) ALLOW_ALT = /^(1|true|on)$/i.test(pv("jd_allow_alt"));
 }
 
 const STORE_KEY = "jd_lite_last_upload_v1";
@@ -227,7 +230,10 @@ function extractAll(headers, body, url) {
   const ua = headerGet(headers, "User-Agent");
   // 只认京东 App 的请求：微信小程序/H5 的 UA 是 Mozilla...MicroMessenger，
   // 它的 pt_key 不是 App 登录态，上传会覆盖面板里有效的 App CK
-  if (!ua.startsWith("jdapp;")) return null;
+  // allow_alt=1 时仅对 uranus.jd.com / h5speed.m.jd.com 等备选域名放宽 UA 检查；
+  // api.m.jd.com 仍严格要求 jdapp;，避免 H5/微信 CK 覆盖面板里有效的 App CK
+  const altHost = /^https?:\/\/(uranus\.jd\.com|h5speed\.m\.jd\.com)\//i.test(url || "");
+  if (!ua.startsWith("jdapp;") && !(ALLOW_ALT && altHost)) return null;
   const fields = {
     pt_key: mKey[1].replace(/[,;]+$/, ""),
     pt_pin: mPin[1].replace(/[,;]+$/, ""),

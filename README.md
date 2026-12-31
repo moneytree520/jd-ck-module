@@ -146,7 +146,7 @@ BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再�
 
 1. FlClash 更新到带 MITM 功能的版本（v0.9.6+）。
 2. 工具 → MITM → 证书：生成 CA 证书并安装。先按无 root 安装用户证书试，有些安卓没 root 就能抓；抓不到（日志报证书不被信任）再考虑把 CA 移入系统证书存储（需 root，Magisk 证书模块）。
-3. MITM 主机名填 `api.m.jd.com` 和 `qiwei-front.jdl.com` 两个（后者是快递小哥 unionId 用的）；选项建议：阻止 QUIC 开、HTTP/2 开、跳过服务器证书验证关。
+3. MITM 主机名填 `uranus.jd.com`、`api.m.jd.com` 和 `qiwei-front.jdl.com`（后者是快递小哥 unionId 用的）；选项建议：阻止 QUIC 开、HTTP/2 开、跳过服务器证书验证关。
 4. 工具 → MITM → 模块：粘贴订阅地址导入，启用模块，出口选 DIRECT。
 5. 打开模块设置填写面板和通知信息，`capture_mode` 保持 `lite`（只保存在手机本地，不要把密钥发给任何人）。
 6. 开启 FlClash 连接和 MITM，打开京东 App，进「种豆得豆」页面逛一下（切 `full` 抓全参数时要在种豆得豆里才能抓全，只开「我的」可能缺字段），收到「✅ 京东 CK 已更新」通知即完成，通知正文会写「🎛️ 模式：精简 / 全参数」，去面板确认 `JD_COOKIE` 更新时间。
@@ -206,8 +206,8 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 方法一（免 BoxJS，推荐）：配置 → 重写 → 重写规则，手动添加一条本地规则，把 xxx 换成自己的面板信息（只存在手机本地，不要发给任何人）：
 
 ```
-^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/ url script-request-body https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios_lite.js#panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx&capture_mode=lite
-hostname = api.m.jd.com, qiwei-front.jdl.com
+^https://(uranus\.jd\.com|api\.m\.jd\.com|qiwei-front\.jdl\.com)/ url script-request-body https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios_lite.js#panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx&capture_mode=lite
+hostname = uranus.jd.com, api.m.jd.com, qiwei-front.jdl.com
 ```
 
 通知版把脚本换成通知版脚本，`#` 后面再加 `&tg_token=xxx&tg_chat=xxx`（或 `&pushplus_token=xxx&pushplus_channel=qq`、`&webhook_url=xxx`）。青龙版脚本换成 qinglong 下的，参数名换 `ql_url`/`client_id`/`client_secret`。要重灌设备缓存时把 `&capture_mode=lite` 改成 `&capture_mode=full`，跑完改回来。
