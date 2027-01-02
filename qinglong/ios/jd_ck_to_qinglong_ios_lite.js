@@ -5,7 +5,7 @@
 // 原版文件保持不变，两套脚本共存；代理工具里只启用本套模块即可。
 // 适用于 FlClash / Surge / Shadowrocket / Loon / Quantumult X 的 http-request 脚本
 // JDOOOK 需要的不只是 pt_key/pt_pin，还要 UA、uuid、eid_token 等设备指纹，
-// 本脚本从 api.m.jd.com 原生请求里把这些字段一起提取，拼成 JDOOOK 认的格式
+// 本脚本从 uranus.jd.com 原生请求里把这些字段一起提取，拼成 JDOOOK 认的格式
 // 写入面板 JD_COOKIE 环境变量。
 // 只改下面 3 个配置项，填好密钥后不要分享此文件。
 
@@ -13,7 +13,6 @@ let PANEL_URL = "https://你的面板域名或IP:5700";
 let APP_KEY = "在这里填 app_key";
 let APP_SECRET = "在这里填 app_secret";
 let CAPTURE_MODE = "lite";
-let ALLOW_ALT = false;
 
 // 也可以在 FlClash 模块参数里配置（推荐，换脚本不用重填）：
 // panel_url=https://你的面板&app_key=xxx&app_secret=xxx
@@ -29,7 +28,6 @@ if (typeof $argument !== "undefined" && $argument) {
   if (pick("client_id")) APP_KEY = pick("client_id");
   if (pick("client_secret")) APP_SECRET = pick("client_secret");
   if (pick("capture_mode")) CAPTURE_MODE = pick("capture_mode").toLowerCase();
-  if (pick("allow_alt")) ALLOW_ALT = /^(1|true|on)$/i.test(pick("allow_alt"));
 }
 
 // v3：换上带面板侧去重的版本后，旧的去重记录不能挡住第一次清理，
@@ -44,7 +42,6 @@ if (typeof $prefs !== "undefined") {
   if (pv("jd_app_secret")) APP_SECRET = pv("jd_app_secret");
   if (pv("jd_client_secret")) APP_SECRET = pv("jd_client_secret");
   if (pv("jd_capture_mode")) CAPTURE_MODE = pv("jd_capture_mode").toLowerCase();
-  if (pv("jd_allow_alt")) ALLOW_ALT = /^(1|true|on)$/i.test(pv("jd_allow_alt"));
 }
 
 const STORE_KEY = "jd_lite_last_upload_v1";
@@ -188,12 +185,10 @@ function extractAll(headers, body, url) {
 
   // UA 整段保留，ep 就在里面，不要裁剪（JDOOOK README 要求）
   const ua = headerGet(headers, "User-Agent");
-  // 只认京东 App 的请求：微信小程序/H5 的 UA 是 Mozilla...MicroMessenger，
-  // 它的 pt_key 不是 App 登录态，上传会覆盖面板里有效的 App CK
-  // allow_alt=1 时仅对 uranus.jd.com / h5speed.m.jd.com 等备选域名放宽 UA 检查；
-  // api.m.jd.com 仍严格要求 jdapp;，避免 H5/微信 CK 覆盖面板里有效的 App CK
-  const altHost = /^https?:\/\/(uranus\.jd\.com|h5speed\.m\.jd\.com)\//i.test(url || "");
-  if (!ua.startsWith("jdapp;") && !(ALLOW_ALT && altHost)) return null;
+  // 抓包来源固定为 uranus.jd.com：该域名请求的 UA 不一定是 jdapp;，默认放行；
+  // 其它域名仍要求 jdapp;，避免 H5/微信 CK 覆盖面板里有效的 App CK
+  const uranusHost = /^https?:\/\/uranus\.jd\.com\//i.test(url || "");
+  if (!ua.startsWith("jdapp;") && !uranusHost) return null;
   const fields = {
     pt_key: mKey[1].replace(/[,;]+$/, ""),
     pt_pin: mPin[1].replace(/[,;]+$/, ""),
@@ -352,7 +347,7 @@ async function main() {
 
   const missing = [];
   if (FULL_MODE) {
-  if (!f["User-Agent"] || !f["User-Agent"].startsWith("jdapp;")) missing.push("UA");
+  if (!f["User-Agent"]) missing.push("UA");
   if (!f.uuid) missing.push("uuid");
   if (!f["x-api-eid-token"]) missing.push("eid_token");
   if (!f["wg-sdk-token"]) missing.push("wg-sdk-token");

@@ -146,7 +146,7 @@ BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再�
 
 1. FlClash 更新到带 MITM 功能的版本（v0.9.6+）。
 2. 工具 → MITM → 证书：生成 CA 证书并安装。先按无 root 安装用户证书试，有些安卓没 root 就能抓；抓不到（日志报证书不被信任）再考虑把 CA 移入系统证书存储（需 root，Magisk 证书模块）。
-3. MITM 主机名填 `uranus.jd.com`、`api.m.jd.com` 和 `qiwei-front.jdl.com`（后者是快递小哥 unionId 用的）；选项建议：阻止 QUIC 开、HTTP/2 开、跳过服务器证书验证关。
+3. MITM 主机名填 `uranus.jd.com` 和 `qiwei-front.jdl.com`（后者是快递小哥 unionId 用的）；选项建议：阻止 QUIC 开、HTTP/2 开、跳过服务器证书验证关。
 4. 工具 → MITM → 模块：粘贴订阅地址导入，启用模块，出口选 DIRECT。
 5. 打开模块设置填写面板和通知信息，`capture_mode` 保持 `lite`（只保存在手机本地，不要把密钥发给任何人）。
 6. 开启 FlClash 连接和 MITM，打开京东 App，进「种豆得豆」页面逛一下（切 `full` 抓全参数时要在种豆得豆里才能抓全，只开「我的」可能缺字段），收到「✅ 京东 CK 已更新」通知即完成，通知正文会写「🎛️ 模式：精简 / 全参数」，去面板确认 `JD_COOKIE` 更新时间。
@@ -180,7 +180,7 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
    - 生成后点「安装证书」，按提示允许下载描述文件。
    - 打开 iOS「设置」，顶部会出现「已下载描述文件」，点进去安装；没有的话去「设置 → 通用 → VPN 与设备管理」里找刚下载的描述文件安装。
    - 再到「设置 → 通用 → 关于本机 → 证书信任设置」，把 Shadowrocket 证书的信任开关打开。这一步不做，解密不生效。
-6. 回到小火箭，配置详情 → HTTPS 解密，打开开关；MITM 主机名里应包含 `api.m.jd.com` 和 `qiwei-front.jdl.com`（模块已带，没有就手动加）。
+6. 回到小火箭，配置详情 → HTTPS 解密，打开开关；MITM 主机名里应包含 `uranus.jd.com` 和 `qiwei-front.jdl.com`（模块已带，没有就手动加）。
 7. 打开小火箭连接开关，打开京东 App，进「种豆得豆」页面逛一下（全参数要在种豆得豆里才能抓全）。
 8. 去面板看 `JD_COOKIE` 的更新时间和备注（备注是京东账号），更新了就是成功；同账号只会保留一条。
 
@@ -189,7 +189,7 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 - 面板没更新：先看小火箭日志里有没有 jd_lite_upload 的报错；没有日志多半是 HTTPS 解密没开或证书没信任。
 - 提示配置未填：argument 里的占位符没改，或 `&` 被删了。
 - 上传失败：检查面板地址手机能不能访问、密钥对不对、应用有没有勾 envs 权限。
-- 京东打不开：证书信任没打开，或 MITM 主机名填了 `*.jd.com`，只留 `api.m.jd.com` 和 `qiwei-front.jdl.com`。
+- 京东打不开：证书信任没打开，或 MITM 主机名填了 `*.jd.com`，只留 `uranus.jd.com` 和 `qiwei-front.jdl.com`。
 
 方式二：单脚本模式（自己往配置文件里加）
 
@@ -197,7 +197,7 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 
 ## [Surge](https://nssurge.com/) / [Loon](https://nsloon.app/)
 
-导入订阅地址 → 模块设置里填面板三项 → 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com 和 qiwei-front.jdl.com → 打开京东 App 测试。
+导入订阅地址 → 模块设置里填面板三项 → 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 uranus.jd.com 和 qiwei-front.jdl.com → 打开京东 App 测试。
 
 ## [Quantumult X](https://apps.apple.com/us/app/id1443988620)
 
@@ -206,8 +206,8 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 方法一（免 BoxJS，推荐）：配置 → 重写 → 重写规则，手动添加一条本地规则，把 xxx 换成自己的面板信息（只存在手机本地，不要发给任何人）：
 
 ```
-^https://(uranus\.jd\.com|api\.m\.jd\.com|qiwei-front\.jdl\.com)/ url script-request-body https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios_lite.js#panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx&capture_mode=lite
-hostname = uranus.jd.com, api.m.jd.com, qiwei-front.jdl.com
+^https://(uranus\.jd\.com|qiwei-front\.jdl\.com)/ url script-request-body https://raw.githubusercontent.com/moneytree520/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios_lite.js#panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx&capture_mode=lite
+hostname = uranus.jd.com, qiwei-front.jdl.com
 ```
 
 通知版把脚本换成通知版脚本，`#` 后面再加 `&tg_token=xxx&tg_chat=xxx`（或 `&pushplus_token=xxx&pushplus_channel=qq`、`&webhook_url=xxx`）。青龙版脚本换成 qinglong 下的，参数名换 `ql_url`/`client_id`/`client_secret`。要重灌设备缓存时把 `&capture_mode=lite` 改成 `&capture_mode=full`，跑完改回来。
@@ -257,7 +257,7 @@ JDOOOK 首次拿到全参数后，会把设备信息存到 `cache/accounts/<pt_p
 | Quantumult X（订阅 + BoxJS） | BoxJS 加字符串键 `jd_capture_mode`，值 `lite` / `full` |
 | Quantumult X（本地重写规则） | `#` 参数串里改 `&capture_mode=full` |
 
-以下能力不受模式影响，照常工作：按备注去重只留一条、更新后自动启用、`jdapp;` UA 过滤（微信小程序 CK 不会覆盖 App CK）、快递小哥 unionId → `KDXG_UNIONID`、TG / PushPlus / Webhook 通知。设备缓存文件路径：`/opt/daidai/Dumb-Panel/scripts/addasx233_JDOOOK/cache/accounts/<pt_pin>.json`。
+以下能力不受模式影响，照常工作：按备注去重只留一条、更新后自动启用、`uranus.jd.com` 单一抓包来源（无需额外开关，非 jdapp; UA 也放行）、快递小哥 unionId → `KDXG_UNIONID`、TG / PushPlus / Webhook 通知。设备缓存文件路径：`/opt/daidai/Dumb-Panel/scripts/addasx233_JDOOOK/cache/accounts/<pt_pin>.json`。
 
 ## 快递小哥 unionId 抓取（KDXG_UNIONID）
 
